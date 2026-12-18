@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#121214">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="App de treino de academia, funciona sem internet.">
+  <title>Treino</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/app.css">
+  <script src="js/versao.js"></script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header class="topo">
+    <h1 id="titulo">Treinos</h1>
+  </header>
+
+  <main id="tela" tabindex="-1"></main>
+
+  <nav class="abas" aria-label="Navegação principal">
+    <a href="#treinos" data-aba="treinos">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h2v4H3zM19 10h2v4h-2zM6 7h3v10H6zM15 7h3v10h-3zM9 11h6v2H9z"/></svg>
+      <span>Treinos</span>
+    </a>
+    <a href="#biblioteca" data-aba="biblioteca">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v16H4zM12 4h3v16h-3zM16.5 5.2l2.9-.8 3.9 14.5-2.9.8z"/></svg>
+      <span>Exercícios</span>
+    </a>
+    <a href="#cronometro" data-aba="cronometro">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 1h6v2H9zM12 4a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 2a7 7 0 1 1 0 14 7 7 0 0 1 0-14zm-1 2v5.4l4 2.4 1-1.7-3-1.8V8z"/></svg>
+      <span>Cronômetro</span>
+    </a>
+    <a href="#ajustes" data-aba="ajustes">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h10v2H3zM17 6h4v2h-4zM13 4h2v6h-2zM3 16h4v2H3zM11 16h10v2H11zM7 14h2v6H7z"/></svg>
+      <span>Ajustes</span>
+    </a>
+  </nav>
+
+  <div id="aviso" class="aviso" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
