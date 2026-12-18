@@ -479,3 +479,24 @@ a.botao { text-decoration: none; }
 .botao-crono.parar { background: var(--superficie-2); border-color: var(--destaque); color: var(--destaque); }
 .crono-botoes .botao + .botao { margin-top: 12px; }
 .crono-nota { margin-top: 28px; }
+
+/* ===== Montagem automática ===== */
+.pergunta { margin: 18px 0; }
+.pergunta h3 { margin-bottom: 10px; }
+.opcoes { display: flex; flex-wrap: wrap; gap: 8px; }
+.opcao {
+  flex: 1 1 auto; min-width: 56px; min-height: 56px; padding: 8px 14px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  border-radius: var(--raio); border: 1px solid var(--borda);
+  background: var(--superficie); color: var(--texto); font: inherit; cursor: pointer;
+}
+.opcao[aria-checked="true"] { background: var(--destaque-fundo); border-color: var(--destaque); color: var(--destaque); font-weight: 600; }
+.opcao-sub { font-size: .78rem; color: var(--texto-2); font-weight: 400; }
+.resumo-plano { margin: 0; color: var(--texto); }
+.cartao-previa h3 { margin-bottom: 10px; }
+.bloco-previa { padding: 4px 0 4px 10px; margin-bottom: 8px; border-left: 3px solid transparent; }
+.bloco-previa.em-bloco { border-left-color: var(--destaque); }
+.bloco-rotulo { font-size: .78rem; font-weight: 600; color: var(--destaque); }
+.linha-previa { display: flex; align-items: center; gap: 10px; padding: 6px 0; }
+.linha-previa .mini { width: 60px; }
+.botao-trocar { flex: none; }

@@ -60,10 +60,13 @@ function cartaoTreino(dados, t, ultima) {
   const grupos = [...new Set(
     t.itens.map((i) => dados.porId.get(i.exId)).filter(Boolean).map((e) => dados.grupos[e.grupo])
   )];
-  const nBlocos = blocos(t.itens).filter((b) => b.length > 1).length;
+  const bs = blocos(t.itens);
+  const nBi = bs.filter((b) => b.length === 2).length;
+  const nCirc = bs.filter((b) => b.length > 2).length;
   const resumo = [
     `${t.itens.length} exercício${t.itens.length === 1 ? '' : 's'}`,
-    nBlocos ? `${nBlocos} bi-set${nBlocos > 1 ? 's' : ''}/circuito${nBlocos > 1 ? 's' : ''}` : '',
+    nBi ? `${nBi} bi-set${nBi > 1 ? 's' : ''}` : '',
+    nCirc ? `${nCirc} circuito${nCirc > 1 ? 's' : ''}` : '',
   ].filter(Boolean).join(' · ');
 
   return h('article.cartao.cartao-treino',

@@ -21,6 +21,7 @@ const ARQUIVOS = [
   'js/config.js',
   'js/dados.js',
   'js/db.js',
+  'js/gerador.js',
   'js/historico.js',
   'js/imagens.js',
   'js/telas/ajustes.js',

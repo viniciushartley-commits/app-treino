@@ -121,7 +121,7 @@ export async function mostrar(el, [id]) {
       salvarDepois();
       desenhar();
       avisar(`Trocado por ${novo.nome}`);
-    });
+    }, treino.itens.map((x) => x.exId));
   }
 
   function adicionar() {
@@ -169,11 +169,11 @@ export async function mostrar(el, [id]) {
 }
 
 // Lista de exercícios equivalentes (mesmo grupo muscular) para trocar.
-export function abrirTroca(dados, ex, aoEscolher) {
+export function abrirTroca(dados, ex, aoEscolher, jaNoTreino = []) {
   const comp = listaExercicios(dados, {
     modo: 'escolher',
     grupo: ex.grupo,
-    excluir: [ex.id],
+    excluir: [ex.id, ...jaNoTreino],
     aoEscolher: (novo) => { f.fechar(); aoEscolher(novo); },
   });
   const f = abrirFolha(
