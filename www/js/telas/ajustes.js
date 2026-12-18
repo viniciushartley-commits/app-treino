@@ -1,3 +1,5 @@
+import { contar } from '../imagens.js';
+
 export const titulo = 'Ajustes';
 
 function linha(rotulo, valor, ok) {
@@ -12,6 +14,8 @@ export async function mostrar(el) {
   const persistente = (await navigator.storage?.persisted?.()) ?? false;
   const wakeLock = 'wakeLock' in navigator;
   const vibra = 'vibrate' in navigator;
+  const img = await contar().catch(() => ({ total: 0, baixadas: 0 }));
+  const imgOk = img.total > 0 && img.baixadas >= img.total;
 
   el.innerHTML = `
     <div class="vazio" style="padding-top:16px;padding-bottom:24px">
@@ -24,6 +28,7 @@ export async function mostrar(el) {
       <ul class="lista-info">
         ${linha('Versão do app', window.APP_VERSAO)}
         ${linha('Funciona sem internet', offline ? 'Sim' : 'Ainda não', offline)}
+        ${linha('Animações no celular', `${img.baixadas} de ${img.total}`, imgOk)}
         ${linha('Instalado na tela inicial', instalado ? 'Sim' : 'Não', instalado)}
         ${linha('Dados protegidos', persistente ? 'Sim' : 'Não', persistente)}
         ${linha('Manter tela acesa', wakeLock ? 'Suportado' : 'Não suportado', wakeLock)}

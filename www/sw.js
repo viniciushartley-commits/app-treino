@@ -5,22 +5,30 @@ const CACHE_APP = `treino-app-${APP_VERSAO}`;
 // Cache separado para as imagens dos exercícios (Etapa 2): não é apagado a cada versão.
 const CACHE_IMAGENS = 'treino-imagens-v1';
 
-// Tudo que o app precisa para abrir offline. Ao criar um arquivo novo, inclua aqui.
+// Tudo que o app precisa para abrir offline. Lista gerada por: python tools/atualizar_sw.py
 const ARQUIVOS = [
   './',
-  'index.html',
-  'manifest.webmanifest',
   'css/app.css',
-  'js/versao.js',
-  'js/app.js',
-  'js/db.js',
-  'js/telas/treinos.js',
-  'js/telas/biblioteca.js',
-  'js/telas/cronometro.js',
-  'js/telas/ajustes.js',
+  'data/exercicios.json',
   'icons/icon-192.png',
   'icons/icon-512.png',
   'icons/maskable-512.png',
+  'index.html',
+  'js/app.js',
+  'js/componentes/exercicios.js',
+  'js/dados.js',
+  'js/db.js',
+  'js/imagens.js',
+  'js/telas/ajustes.js',
+  'js/telas/biblioteca.js',
+  'js/telas/cronometro.js',
+  'js/telas/editar.js',
+  'js/telas/montar.js',
+  'js/telas/treinar.js',
+  'js/telas/treinos.js',
+  'js/ui.js',
+  'js/versao.js',
+  'manifest.webmanifest',
 ];
 
 self.addEventListener('install', (event) => {
