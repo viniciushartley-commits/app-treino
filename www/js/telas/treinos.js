@@ -1,18 +1,31 @@
 import { h, icone, abrirFolha, confirmar, avisar } from '../ui.js';
 import { carregarExercicios } from '../dados.js';
 import { listarTreinos, criarTreino, duplicarTreino, apagarTreino, blocos } from '../treinos.js';
-import { ultimaSessaoPorTreino, sessaoEmAndamento } from '../historico.js';
+import { ultimaSessaoPorTreino, sessaoEmAndamento, listarSessoes } from '../historico.js';
+import { obterConfig } from '../config.js';
 
 export const titulo = 'Treinos';
 
 export async function mostrar(el, _params, { eAtual }) {
-  const [dados, lista, ultimas, andamento] = await Promise.all([
+  const [dados, lista, ultimas, andamento, cfg, sessoes] = await Promise.all([
     carregarExercicios(),
     listarTreinos(),
     ultimaSessaoPorTreino(),
     sessaoEmAndamento(),
+    obterConfig(),
+    listarSessoes(),
   ]);
   if (!eAtual()) return;
+
+  // Lembrete de backup: depois de alguns treinos, se faz mais de 14 dias sem backup.
+  const semBackupHaMuito = !cfg.ultimoBackup || Date.now() - cfg.ultimoBackup > 14 * 86400000;
+  const novidades = sessoes.filter((s) => !cfg.ultimoBackup || (s.fim || s.inicio) > cfg.ultimoBackup).length;
+  if (semBackupHaMuito && novidades >= 3) {
+    el.append(h('div.cartao.lembrete-backup',
+      h('p.secundario', `${novidades} treinos feitos desde o último backup.`),
+      h('a.botao.pequeno', { href: '#ajustes' }, 'Fazer backup')
+    ));
+  }
 
   if (andamento) {
     const t = lista.find((x) => x.id === andamento.treinoId);

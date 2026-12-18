@@ -16,6 +16,7 @@ const ARQUIVOS = [
   'index.html',
   'js/alertas.js',
   'js/app.js',
+  'js/backup.js',
   'js/componentes/arrastar.js',
   'js/componentes/exercicios.js',
   'js/config.js',
@@ -82,6 +83,18 @@ self.addEventListener('fetch', (event) => {
   }
 
   if (!req.url.startsWith(self.registration.scope)) return;
+
+  // No PC (localhost), para testar: busca a versão mais nova; sem servidor, usa a guardada.
+  if (self.location.hostname === 'localhost' || self.location.hostname === '127.0.0.1') {
+    event.respondWith(
+      fetch(req).catch(() =>
+        caches.match(req, { ignoreSearch: true }).then((salvo) =>
+          salvo || (req.mode === 'navigate' ? caches.match('index.html') : Response.error())
+        )
+      )
+    );
+    return;
+  }
 
   // Arquivos do app: sempre do celular (rápido e offline).
   event.respondWith(

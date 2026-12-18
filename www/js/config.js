@@ -16,10 +16,16 @@ export async function obterConfig() {
   return { ...cache };
 }
 
-export async function salvarConfig(parcial) {
-  cache = { ...(await obterConfig()), ...parcial };
-  await db.gravar('config', cache, 'ajustes');
-  return { ...cache };
+// Os salvamentos entram numa fila para dois ajustes seguidos não se sobrescreverem.
+let fila = Promise.resolve();
+
+export function salvarConfig(parcial) {
+  fila = fila.catch(() => {}).then(async () => {
+    cache = { ...(await obterConfig()), ...parcial };
+    await db.gravar('config', cache, 'ajustes');
+    return { ...cache };
+  });
+  return fila;
 }
 
 export function esquecerConfig() {

@@ -4,7 +4,7 @@
     {
       "name": "app-treino",
       "runtimeExecutable": "python",
-      "runtimeArgs": ["-m", "http.server", "8080", "--bind", "127.0.0.1", "--directory", "www"],
+      "runtimeArgs": ["tools/servidor.py"],
       "port": 8080
     }
   ]
