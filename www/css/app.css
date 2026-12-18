@@ -407,3 +407,62 @@ a.botao { text-decoration: none; }
   background: var(--superficie); border-top: 1px solid var(--borda);
 }
 .botao:disabled { opacity: .5; }
+
+/* ===== Modo treino ===== */
+.treino-topo { display: flex; align-items: center; gap: 8px; margin: -6px -6px 10px; }
+.treino-progresso { flex: 1; display: flex; flex-direction: column; gap: 6px; font-size: .85rem; color: var(--texto-2); }
+.treino-tempo { font-variant-numeric: tabular-nums; color: var(--texto-2); font-size: .95rem; min-width: 52px; text-align: right; }
+.abas-bloco { display: flex; gap: 8px; overflow-x: auto; margin-bottom: 10px; align-items: center; scrollbar-width: none; }
+.abas-bloco-nome { flex: none; font-size: .8rem; font-weight: 600; color: var(--destaque); padding-right: 4px; }
+.abas-bloco .chip { max-width: 70vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.treino-nome { font-size: 1.35rem; margin: 2px 0 6px; }
+.treino-dica { margin-bottom: 10px; color: var(--texto-2); }
+.treino-dica summary { cursor: pointer; color: var(--destaque); min-height: 36px; display: flex; align-items: center; }
+.treino-dica p { margin: 4px 0 0; color: var(--texto); }
+.treino-meta { color: var(--texto); font-weight: 600; margin-bottom: 4px; }
+.ultima-carga { color: var(--destaque); font-size: .95rem; margin-bottom: 10px; }
+.parte-forca .campo-numero { max-width: 260px; margin-bottom: 14px; }
+.parte-forca .campo-numero .botao-icone { width: 52px; height: 52px; }
+.parte-forca .numero { height: 52px; font-size: 1.2rem; }
+.series { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+.serie {
+  width: 52px; height: 52px; border-radius: 50%;
+  border: 2px solid var(--borda); background: transparent;
+  color: var(--texto); font: inherit; font-weight: 700; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+.serie.feita { background: var(--destaque); border-color: var(--destaque); color: var(--sobre-destaque); }
+.botao-serie { min-height: 64px; font-size: 1.1rem; }
+.treino-nav { margin-top: 14px; }
+.treino-nav .botao { flex: 1; }
+.cardio-restante { font-size: 3rem; font-weight: 700; text-align: center; color: var(--destaque); font-variant-numeric: tabular-nums; margin: 6px 0 12px; }
+.centro { text-align: center; }
+.parte-cardio .botao + .botao { margin-top: 10px; }
+
+/* Descanso: tela inteira por cima */
+.descanso {
+  position: fixed; inset: 0; z-index: 25;
+  background: rgba(18, 18, 20, .97);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 24px 24px calc(24px + var(--seguro-baixo)); gap: 14px;
+}
+.descanso[hidden] { display: none; }
+.descanso > .botao, .descanso > .linha-botoes { width: 100%; max-width: 420px; }
+.descanso .linha-botoes .botao { flex: 1; }
+.descanso-titulo { color: var(--texto-2); font-size: 1.1rem; margin: 0; }
+.descanso-relogio { position: relative; width: min(70vw, 280px); aspect-ratio: 1; }
+.descanso-anel { width: 100%; height: 100%; transform: rotate(-90deg); }
+.anel-fundo { fill: none; stroke: var(--superficie-2); stroke-width: 8; }
+.anel-cheio { fill: none; stroke: var(--destaque); stroke-width: 8; stroke-linecap: round; stroke-dasharray: 100; transition: stroke-dashoffset .25s linear; }
+.descanso-numero {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-size: clamp(3rem, 18vw, 4.5rem); font-weight: 700; color: var(--texto); font-variant-numeric: tabular-nums;
+}
+.descanso-proximo { color: var(--texto-2); text-align: center; min-height: 1.4em; margin: 0; }
+
+/* Fim do treino */
+.fim-treino h2 { font-size: 1.6rem; margin-bottom: 16px; }
+.resumo-fim { display: flex; justify-content: center; gap: 28px; }
+.resumo-fim div { display: flex; flex-direction: column; }
+.resumo-fim strong { font-size: 1.6rem; color: var(--destaque); }
+.resumo-fim span { color: var(--texto-2); font-size: .9rem; }

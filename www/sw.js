@@ -14,6 +14,7 @@ const ARQUIVOS = [
   'icons/icon-512.png',
   'icons/maskable-512.png',
   'index.html',
+  'js/alertas.js',
   'js/app.js',
   'js/componentes/arrastar.js',
   'js/componentes/exercicios.js',
