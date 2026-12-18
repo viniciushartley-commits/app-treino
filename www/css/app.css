@@ -335,3 +335,75 @@ body.com-folha { overflow: hidden; }
 /* ===== Telas sem a barra de abas (modo treino) ===== */
 body.sem-abas .abas { display: none; }
 body.sem-abas #tela { padding-bottom: calc(24px + var(--seguro-baixo)); }
+
+/* ===== Lista de treinos ===== */
+.cartao-treino h3 { font-size: 1.15rem; margin-bottom: 4px; }
+.cartao-treino p { margin: 0 0 2px; }
+.cartao-treino .botao { margin-top: 12px; }
+.cartao-treino-topo { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.grupos-treino { font-size: .85rem; }
+.ultima-vez { color: var(--destaque); font-size: .85rem; }
+.acoes-treinos { margin-top: 16px; }
+.cartao-andamento { border-color: var(--destaque); }
+a.botao { text-decoration: none; }
+
+/* ===== Editor de treino ===== */
+.rotulo-campo { display: block; font-size: .85rem; color: var(--texto-2); margin: 0 0 6px 2px; }
+.campo-nome {
+  width: 100%; min-height: 56px; padding: 0 16px;
+  background: var(--superficie); color: var(--texto);
+  border: 1px solid var(--borda); border-radius: var(--raio);
+  font: inherit; font-size: 1.15rem; font-weight: 600;
+}
+.campo-nome:focus, .numero:focus, .busca-caixa:focus-within { outline: 2px solid var(--destaque); outline-offset: -1px; }
+.ajuda { margin: 10px 2px 14px; font-size: .85rem; }
+.lista-itens { list-style: none; margin: 0 0 14px; padding: 0; }
+.item-treino {
+  background: var(--superficie); border: 1px solid var(--superficie-2);
+  border-radius: var(--raio); padding: 10px 10px 12px; margin-bottom: 10px;
+  touch-action: pan-y;
+}
+.item-treino.em-bloco { border-left: 3px solid var(--destaque); }
+.item-treino.junto { margin-top: -4px; }
+.item-treino.arrastando {
+  position: relative; z-index: 5;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .5); border-color: var(--destaque);
+  transition: none;
+}
+.item-cab { display: flex; align-items: center; gap: 8px; }
+.item-cab .mini { width: 64px; }
+.alca {
+  display: flex; align-items: center; justify-content: center;
+  width: 36px; height: 48px; flex: none; color: var(--texto-2);
+  touch-action: none; cursor: grab;
+}
+.item-nome {
+  flex: 1; min-width: 0; display: flex; flex-direction: column; text-align: left;
+  background: none; border: 0; color: inherit; font: inherit; padding: 4px 0; cursor: pointer;
+}
+.item-campos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; margin-top: 10px; }
+.chip-junto { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 8px; min-height: 36px; font-size: .85rem; }
+.chip-junto .icone { width: 18px; height: 18px; }
+.vazio-itens { text-align: center; padding: 16px 0; }
+
+/* ===== Campo numérico com − e + ===== */
+.campo-numero { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.campo-numero .rotulo { font-size: .8rem; color: var(--texto-2); }
+.campo-numero .controle { display: flex; align-items: center; gap: 4px; }
+.campo-numero .botao-icone { width: 40px; height: 44px; background: var(--superficie-2); }
+.numero {
+  width: 100%; min-width: 0; height: 44px; text-align: center;
+  background: var(--fundo); color: var(--texto);
+  border: 1px solid var(--borda); border-radius: var(--raio-p);
+  font: inherit; font-weight: 600;
+}
+.numero.reps { font-weight: 600; }
+
+/* ===== Rodapé fixo das folhas ===== */
+.rodape-fixo {
+  position: sticky; bottom: calc(-20px - var(--seguro-baixo));
+  margin: 12px -16px calc(-20px - var(--seguro-baixo));
+  padding: 12px 16px calc(12px + var(--seguro-baixo));
+  background: var(--superficie); border-top: 1px solid var(--borda);
+}
+.botao:disabled { opacity: .5; }

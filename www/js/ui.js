@@ -63,8 +63,24 @@ export function normalizar(t) {
 
 // ===== Folha (janela que sobe de baixo). O botão "voltar" do Android fecha a folha. =====
 const pilha = [];
+let voltasPendentes = 0;      // history.back() chamados por nós e ainda não concluídos
+const empilharDepois = [];    // pushState adiados até essas voltas terminarem
+
+function empilharHistorico(id) {
+  if (voltasPendentes) empilharDepois.push(id);
+  else history.pushState({ ...(history.state || {}), folha: id }, '');
+}
 
 window.addEventListener('popstate', () => {
+  if (voltasPendentes) {
+    voltasPendentes--;
+    if (!voltasPendentes) {
+      while (empilharDepois.length) {
+        history.pushState({ ...(history.state || {}), folha: empilharDepois.shift() }, '');
+      }
+    }
+    return;
+  }
   const topo = pilha[pilha.length - 1];
   if (topo && history.state?.folha !== topo.id) topo.fechar(true);
 });
@@ -86,7 +102,7 @@ export function abrirFolha(conteudo, { titulo = '', cheia = false, aoFechar } = 
   document.body.classList.add('com-folha');
   requestAnimationFrame(() => fundo.classList.add('aberta'));
 
-  history.pushState({ ...(history.state || {}), folha: id }, '');
+  empilharHistorico(id);
 
   const folha = {
     id,
@@ -99,7 +115,11 @@ export function abrirFolha(conteudo, { titulo = '', cheia = false, aoFechar } = 
       pilha.splice(pilha.indexOf(folha), 1);
       fundo.remove();
       if (!pilha.length) document.body.classList.remove('com-folha');
-      if (!porVoltar && history.state?.folha === id) history.back();
+      if (!porVoltar) {
+        const adiado = empilharDepois.indexOf(id);
+        if (adiado >= 0) empilharDepois.splice(adiado, 1); // fechou antes de entrar no histórico
+        else if (history.state?.folha === id) { voltasPendentes++; history.back(); }
+      }
       aoFechar?.();
     },
   };
